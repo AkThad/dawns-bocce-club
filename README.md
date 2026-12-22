@@ -23,3 +23,5 @@ python src/build.py
 ```
 
 The build starts from `original.html`, the first version of the game, and applies the changes in `src/`.
+
+Pushing to `main` updates the live game automatically.
