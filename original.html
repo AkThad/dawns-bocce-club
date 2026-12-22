@@ -1,0 +1,599 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><title>Dawn’s Bocce Club</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf5e9;color:#153e40;font:16px/1.4 system-ui,sans-serif}header{background:#123f42;color:#fff8df;position:relative;overflow:hidden}main,.head{max-width:900px;margin:auto;padding:0 16px}.head{position:relative;padding-block:25px}header svg{height:100%;position:absolute;right:0;bottom:0}small{font-size:11px;letter-spacing:2px;font-weight:800;color:#ffcd88}h1,h2{font-family:Georgia,serif;line-height:1.1;margin:5px 0}h1{font-size:clamp(28px,5vw,46px);letter-spacing:-1px}h2{font-size:26px}nav,.row,.keys,.actions{display:flex;align-items:center;gap:8px}nav{border-bottom:1px solid #d6d2bf;margin-bottom:16px}button,select{font:inherit;font-weight:700;border:none;color:inherit;cursor:pointer;background:#e5e9db;padding:11px 14px;border-radius:12px;min-height:44px}nav button{background:none;color:#55706a;border-radius:0;border-bottom:3px solid transparent;flex:1;padding:14px 2px}nav .on{color:#134746;border-color:#d85735}button:disabled{opacity:.52}button:active{transform:scale(.98)}.row{justify-content:space-between;flex-wrap:wrap}#status{font-weight:800;font-size:14px;color:#9c4028}p{margin:6px 0 12px}canvas{width:100%;display:block;border-radius:14px;cursor:crosshair;touch-action:manipulation;background:#dcb680}.keys{justify-content:center;font-size:13px;font-weight:650;gap:16px;margin:9px 0}.keys i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:5px;border-radius:50%;background:#007577;border:2px solid #155455}.keys i:nth-of-type(1).red{background:#e85433;border-color:#a6381c}.keys i.white{background:white;border-color:#aa986c;width:11px;height:11px}section{background:#fffdf6;border:1px solid #dfd9c8;border-radius:18px;padding:14px;margin-top:10px}label{display:grid;grid-template-columns:62px 1fr 62px;align-items:center;font-weight:700;gap:6px}input{width:100%;height:38px;accent-color:#087472;margin:0}output{text-align:right;font-variant-numeric:tabular-nums}.actions{margin-top:10px;flex-wrap:wrap}.actions button{flex:auto}.go{background:#006b67;color:white}.demo{background:#ffddb3;color:#793815}#note{border-left:4px solid #ea9047;padding-left:12px;margin:14px 0}summary{font-weight:750;cursor:pointer;padding:10px 0}details{border-top:1px solid #dcd7c7}footer{text-align:center;padding:22px 0;color:#55706a;font-size:13px}a{color:inherit}[hidden]{display:none!important}
+@media(max-width:600px){.head{padding-block:18px}header svg{right:-36px;height:82%}h1{font-size:26px}small{font-size:9px;letter-spacing:1px}main{padding:0 12px}button,select{font-size:14px;padding:10px}nav{margin-bottom:10px}h2{font-size:23px}.keys{gap:10px;font-size:12px}section{padding:10px}.actions{gap:5px}#status{font-size:13px}}
+@media(max-width:365px){header svg{right:-68px}h1{font-size:23px}}
+
+main,.head{max-width:590px}.head{padding-block:9px}h1{font-size:25px;margin:1px 0}header svg{height:100%;right:-14px}nav{margin-bottom:6px}nav button{padding:8px 0;min-height:40px}h2{font-size:21px}#promptText{font-size:14px;margin:2px 0 6px}canvas{height:60vh;height:clamp(330px,calc(100svh - 348px),730px);width:auto;max-width:100%;margin:auto;touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:grab;border-radius:0;background:none}canvas:active{cursor:grabbing}
+#arena{background:radial-gradient(ellipse at 50% 35%,#28695f,#103f40 86%);border-radius:16px;overflow:hidden}
+#guide{text-align:center;font-size:14px;font-weight:750;color:#fff3ce;padding:6px 2px;background:#0c3436}
+#panel{margin-top:4px;padding:5px 8px}.keys{margin:5px 0}.actions{margin:0;gap:4px}.actions button{font-size:14px;padding:8px 9px}#note{margin:9px 0;font-size:15px}#fine{margin-top:5px;border:0}#fine summary{font-size:14px;text-align:center;padding:5px}body.quiz canvas{height:46svh;touch-action:pan-y;cursor:auto}body.quiz .actions{display:grid;grid-template-columns:repeat(4,1fr)}body.quiz button:only-child{grid-column:1/-1}
+@media(max-width:365px){.actions button{font-size:13px;padding:6px}h1{font-size:22px}.head{padding-block:5px}}
+
+#coach{display:flex;align-items:center;gap:8px;background:#e6eee0;border-radius:9px;margin:5px 0 7px;padding:7px 9px;color:#204f48;font-size:13px;line-height:1.3;min-height:48px}
+#coach b{color:#96502a;font-size:11px;letter-spacing:1px}
+#coach span{flex:1}
+#coach button{padding:0;min-height:34px;min-width:34px;background:transparent;font-size:21px}
+#guide{min-height:32px}
+#coach b{max-width:44px;text-align:center}#coach button{font-size:13px;min-width:40px;padding:3px;background:#d4e5d9}#coach{min-height:58px}#hint{line-height:1.35}#tools,#skills{display:flex;gap:4px;align-items:center}#tools{justify-content:space-between;margin-bottom:3px}#tools button{min-height:34px;font-size:13px;padding:4px 8px}#skills button{width:34px;background:#ece4d1}#skills button.active{box-shadow:inset 0 0 0 2px #00716b}#skills button.earned{background:#ffcf6b;color:#674010}#rulesBtn{background:#dbeae5}dialog{background:#fffaf0;color:#153e40;width:min(94%,470px);max-height:82vh;border:none;border-radius:18px;padding:20px}dialog::backdrop{background:#092925bb}dialog form{position:sticky;top:0}#skills{font-size:13px;font-weight:bold}#coach{transition:background .2s}#coach.win{background:#ffedbc}#coach.win b{color:#804500}#guide{font-size:13px}nav{margin-bottom:4px}
+#guideBar{display:flex;align-items:center;gap:6px;padding:4px 7px;background:#0c3436;min-height:54px}#readout{flex:1;text-align:center}#guide{padding:0;min-height:0;font-size:12px}#route{font-size:13px;color:#eddcff;font-weight:750}#route:before{content:"";display:inline-block;width:22px;border-top:3px dashed #dcbeff;margin:0 6px 3px 0}#showShot{background:#ffda99;color:#483114;font-size:14px;padding:8px 12px;min-height:42px;white-space:nowrap}#showShot[aria-pressed=true]{background:#e9dafa;color:#462277}#showShot:disabled{opacity:.62}
+#skills{min-width:0;flex:1}#skills select{width:100%;min-width:0;font-size:16px;padding:7px 5px;min-height:38px}#rulesBtn{flex-shrink:0}#last{font-size:13px;color:#184f4c;margin:5px 1px;font-weight:650;line-height:1.3}#last:empty{display:none}#coach{margin-bottom:4px}
+#desk,#lower{display:contents}
+@media(min-width:640px) and (min-height:480px){
+ main,.head{max-width:1190px;padding-inline:clamp(12px,2vw,28px)}
+ .head{height:68px;padding-block:7px}
+ h1{font-size:29px}
+ header svg{right:max(0px,calc((100vw - 1190px)/2))}
+ main{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:clamp(12px,2vw,28px);align-items:start;padding-block:12px 24px}
+ #desk,#lower{display:block;min-width:0;grid-column:2}#desk{grid-row:1}#lower{grid-row:2}main{grid-template-rows:auto 1fr;row-gap:0}
+ #arena{grid-area:1/1/3/2;align-self:start;position:sticky;top:10px;border-radius:20px;box-shadow:0 4px 16px #123f421c}
+ #guideBar{height:68px;gap:6px;padding:6px 9px}
+ #showShot{min-height:46px;font-size:15px;padding:8px 10px}
+ #guide,#route{font-size:13px;line-height:1.25}
+ #arena canvas,body.quiz #arena canvas{width:min(100%,calc((100vh - 160px)*340/920));width:min(100%,calc((100svh - 160px)*340/920));height:auto;aspect-ratio:340/920}
+ nav{margin:0 0 12px;gap:2px}nav button{min-height:46px;font-size:clamp(14px,1.65vw,18px)}
+ #tools{gap:8px;margin-bottom:12px}#skills select,#tools button{min-height:46px}
+ #rulesBtn{font-size:14px}h2{font-size:clamp(23px,2.8vw,32px)}
+ #promptText,#note,#last,#coach{font-size:clamp(15px,1.7vw,18px);line-height:1.4}
+ #promptText{margin:4px 0 10px}#coach{padding:12px;gap:10px}#coach button{min-height:44px;min-width:44px}
+ #last{padding:8px 0}#panel{padding:12px}#fine summary{font-size:16px;padding:10px 0}
+ .actions{gap:7px}.actions button{min-height:48px;font-size:16px;padding:10px}
+ .keys{margin:12px 0;font-size:14px;gap:12px}
+ body.quiz .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #note{margin:14px 0}summary{padding:13px 0}dialog{width:min(80vw,580px);font-size:17px}
+}
+@media(min-width:640px) and (max-width:749px) and (min-height:480px){
+ #guideBar{padding:4px;gap:4px}#guide,#route{font-size:12px}#showShot{font-size:14px;padding:6px}
+ .keys{font-size:12px;gap:8px}#coach{gap:6px;padding:8px}#tools button{padding:4px 6px}
+}
+@media(min-width:900px) and (orientation:landscape) and (min-height:480px){
+ main{grid-template-columns:minmax(0,42fr) minmax(0,58fr)}
+ .actions button{padding-inline:9px}
+}
+@media(min-width:640px) and (min-height:480px) and (max-height:800px){
+ nav,#tools{margin-bottom:6px}#coach,#panel{padding:8px}.keys{margin:7px 0}
+ #note{margin:9px 0}#promptText,#note,#last,#coach{font-size:15px}
+}
+#replay{margin:7px 0 0;width:100%;background:#e8e1f5;color:#4b3276;font-size:15px}
+#reviewDialog{text-align:center;padding:12px 16px;width:min(94vw,440px)}
+#film{height:52vh;height:clamp(130px,calc(85svh - 206px),700px);width:auto;margin:auto;touch-action:pan-y;cursor:auto;border-radius:8px}
+#reviewDialog p{margin:7px auto;font-size:14px}#reviewDialog strong{padding:0 5px}
+#five{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:5px 0}#five span{border-radius:9px;padding:5px;text-align:center;font-size:15px;font-weight:750;background:#e7e5d8;color:#62716d}#five .active{box-shadow:inset 0 0 0 2px #006b67}#five .scored{background:#166d67;color:white}#five .gold{background:#ffcd77;color:#563918}
+@media(max-width:380px){nav{gap:1px}nav button{font-size:13px}}
+</style>
+<header><svg viewBox="0 0 350 140" aria-hidden="true"><defs><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#53b7a4"/><stop offset="1" stop-color="#176469"/></linearGradient></defs><circle cx="223" cy="77" r="60" fill="#ffb169"/><path fill="#dc7045" d="M80 105L162 74 186 84 221 60 260 77 350 33V110Z"/><path fill="#24666a" d="M30 110L105 86 140 92 196 72 214 90 251 77 270 44 281 58 301 20 327 67 350 53V120Z"/><path fill="url(#sea)" d="M0 140L147 101H350V140Z"/><path stroke="#ffe3a2" stroke-width="3" stroke-linecap="round" d="M179 106h74m-52 8h40m-56 8h37m-14 10h20"/><path stroke="#123f42" stroke-width="3" fill="none" d="M166 38q11 0 14 8q5-8 14-8m5-12q7 0 10 5q3-5 10-5"/></svg><div class=head><small>PRACTICE · PLAY · SCORE</small><h1>Dawn’s Bocce Club</h1></div></header>
+<main><div id=desk><nav><button>Learn</button><button>Match</button><button>Score quiz</button><button>Daily 5</button></nav>
+<div id=tools><div id=skills></div><button id=rulesBtn>Lines &amp; rules</button></div>
+<dialog id=rules><form method=dialog><button style="float:right">Close</button></form>
+<h2>Know your court</h2><p>We use USBF Open rules for the lines. Ask which lines your club uses before you start.</p>
+<p><b>Release line · near foul line</b><br>Release before your foot goes completely over this line. You can step on it. The game starts every shot behind it.</p>
+<p><b>Center to far foul line</b><br>On the opening toss, the entire white pallino must stop between these lines without touching either. Miss and the other team tries. Alternate until valid. The original tossing team still rolls first.</p>
+<p><b>After the opening toss</b><br>Your large balls can finish beyond the far foul line. A struck pallino can reach the back wall. If it comes back across center toward you, replay the frame with the same opener.</p>
+<p><b>Side rails and back wall</b><br>Bank off either side. A ball hitting the far wall before any ball or the pallino is dead. It costs a roll. If nobody has a live ball yet, keep rolling until you do or run out.</p>
+<p><b>Who goes next?</b><br>The side farther away rolls until closer or out of balls. On an equal distance, the last side rolls again if able. Use up all four balls per team.</p>
+<p><b>Count the frame</b><br>Only one team scores. Count every ball closer than the other team’s nearest. Measure from nearest edges before picking up balls. A tie for closest scores zero. The last scoring team opens next.</p>
+<p><b>Daily 5</b><br>Five accuracy shots use separate scoring. Get the center of your ball inside the smallest possible ring around the pallino. Each roll scores up to 100. A dead ball or pallino knocked back across center scores zero. Replays show a suggested path after each attempt.</p><p><b>Practice settings</b><br>First to 7. Matches place the pallino automatically. Practice the toss in the fifth drill. The court is shortened and faces the same way each frame. In person, switch ends after a completed frame.</p>
+<a href="https://usbf.us/wp-content/uploads/2023/05/USBF-Open-Rules_03-23-23.pdf" target="_blank" rel="noopener">USBF Open Rules (PDF)</a></dialog>
+<div class=row><h2 id=title></h2><span id=status></span></div>
+<div id=five hidden aria-label="Daily challenge scores"></div><p id=promptText></p>
+<aside id=coach><b id=coachLabel>TIP</b><span id=hint aria-live=polite></span><button id=another  title="Another tip">↻</button></aside><div id=last role=status></div></div><div id=arena><div id=guideBar><button id=showShot aria-pressed=false>Show me</button><div id=readout><div id=guide></div><div id=route aria-live=polite hidden></div></div></div><canvas width=680 height=1840 aria-label="Bocce court. You roll from bottom to top. Pull down and release to roll."></canvas></div>
+<div id=lower><div class=keys><span><i></i>You · teal</span><span><i class=red></i>Rival · coral</span><span><i class=white></i>Pallino</span></div>
+<section id=panel>
+<div class=actions id=buttons></div><details id=fine><summary>Fine-tune aim &amp; power</summary><div id=controls><label>Aim<input type=range min=-48 max=48 step=.5 id=aim><output id=angle></output></label>
+<label>Power<input type=range min=10 max=100 id=power><output id=strength></output></label></div>
+</details></section>
+<button id=replay hidden>↻ Replay my shot · ½ speed</button>
+<dialog id=reviewDialog aria-label="Shot replay">
+<div class=row><h2>Shot replay</h2><button id=exitFilm>Close</button></div>
+<p id=replayLine></p>
+<canvas id=film width=520 height=1440 aria-label="Slow-motion shot comparison"></canvas>
+<p><strong style="color:#006e69">━ Your roll</strong> <strong id=compare style="color:#6435ac">┄ Suggested path</strong></p>
+<button id=again class=go>Play again</button></dialog>
+<div id=note role=status></div>
+<details><summary>How to play a match</summary><p>First to 7 wins here. Each round (a frame) has four balls per side. The opener rolls first. Then the team farther from the little white ball, the pallino, keeps rolling until it gets closer or runs out. The other team finishes any remaining balls.</p><p>Only one side scores. Count each ball closer than the other side’s best. The winner opens the next frame. This game replays tied frames with the same opener.</p><p>Tap <b>Show me</b> to see the recommended path in purple. Match your teal dots to the dashes and use the suggested power. You still control the roll. Pull the teal ball down. A longer pull adds power. Pull right to aim left, or left to aim right. Lift to roll. Bring your finger back to the start to cancel. The dots predict the path up to first contact. You can also tap a target on the sand and press Roll. A ball in the way can change everything. You can move the pallino too!</p></details>
+<details><summary>Take it to the court</summary><p><b>Find your pace.</b> Before play, roll three balls down the same line. Try to stop each one just beyond the previous one. Notice which way the court pulls.</p><p><b>Keep it smooth.</b> Face your line, cradle the ball comfortably and swing underhand. Release low, with your hand following the line. Change the length of your swing to adjust distance.</p><p><b>Think one ball ahead.</b> If you already hold the point and have balls left after your opponent runs out, use an open lane. Protect the point you have.</p></details>
+<details><summary>Game settings &amp; house rules</summary><p>Changing tabs restarts the activity. This is a shortened practice court with enlarged balls and simplified rebounds. Power controls open-court distance. Side banks are allowed. A roll that reaches the far end without first touching a ball is removed. After contact, balls rebound. In a match, the game places the pallino for you.</p><p>Check the club’s target score, foul lines, tie rules and wall rules before play. <a href="https://usbf.us/wp-content/uploads/2023/05/USBF-Open-Rules_03-23-23.pdf">Open bocce rules (PDF, online)</a></p><label style="display:flex"><input style="width:20px" type=checkbox id=fast> Faster animation</label></details>
+<footer>For Dawn, from Thad ♥</footer></div></main>
+<script>
+const $=s=>document.getElementById(s),c=document.querySelector('canvas'),A=$('aim'),P=$('power'),nav=[...document.querySelectorAll('nav button')],D=Math.PI/180,H=Math.hypot;
+let g=c.getContext('2d');
+let mode=0,lesson=0,balls=[],busy=false,token=0,trail=[],result=false,quiz=0,right=0,scores,used,frame,opening,turn,done,aiming=true,feedback='',tries=0;
+let lastShot=null, replayId=0, level=1, challenge=null;
+const copyCourt=()=>balls.map(q=>({...q}));
+const levels=['Friendly','Club','Expert'];
+function chooseLevel(){
+ const pick=document.createElement('select');
+ pick.setAttribute('aria-label','Coral’s skill level');
+ levels.forEach((name,i)=>{const item=document.createElement('option');item.textContent='Coral · '+name;item.value=i;pick.append(item)});
+ pick.value=level;
+ pick.onchange=()=>{level=Number(pick.value);msg(['Coral gives you more room to practice.','Coral aims for the pallino with moderate accuracy.','Coral looks for a clear lane or a bank shot.'][level])};
+ $('skills').append(pick)
+}
+function rival(){
+ const p=balls[0],x=p.x-48,y=p.y-130;
+ let a=Math.atan2(y,x)/D,v=H(x,y)/7.5;
+ if(level===2){
+  const initial=balls;
+  try{
+   balls=copyCourt();for(let q of balls)if(q.t!==2)q.t=1-q.t;
+   const idea=recommend();if(idea){a=idea.a;v=idea.p}
+  }finally{balls=initial}
+ }
+ throwMatch(a+(Math.random()-.5)*[19,13,4][level],Math.min(100,Math.max(10,v+(Math.random()-.5)*[30,20,7][level])))
+}
+function remember(a,p){
+ const initial=balls;
+ let reference;
+ try{reference=recommend()}finally{balls=initial}
+ lastShot={a,p,start:copyCourt(),reference}
+}
+function replay(){
+ if(!lastShot||busy||drag||mode===1&&turn&&!done)return;
+ const ticket=++replayId,shot=lastShot;
+ const initial=balls;balls=shot.start.map(q=>({...q}));
+ const moving=simulate(0,shot.a,shot.p),frames=[];
+ try{
+  for(let n=0;n<651;n++){
+   const more=moving.step();
+   if(n%2===0||!more)frames.push([copyCourt(),moving.b.x,moving.b.y]);
+   if(!more||mode===1&&balls[0].x<360)break
+  }
+ }finally{balls=initial}
+ const dialog=$('reviewDialog');
+ $('replayLine').textContent=(shot.a===0?'Straight':Math.abs(shot.a)+'° '+(shot.a<0?'left':'right'))+' · '+shot.p+'% power';
+ $('compare').hidden=!shot.reference;
+ if(!dialog.open)dialog.showModal();
+ const start=performance.now(),ctx=$('film').getContext('2d');
+ function playFrame(now){
+  if(ticket!==replayId||!dialog.open)return;
+  const i=Math.min(frames.length-1,Math.max(0,Math.floor((now-start)*.03125)));
+  const saved=g;g=ctx;
+  try{
+   g.setTransform(0,-2,2,0,0,1440);g.drawImage(bg,0,0,720,260);
+   if(shot.reference)showPath(shot.reference);
+   g.beginPath();g.moveTo(48,130);
+   for(let j=0;j<=i;j++)g.lineTo(frames[j][1],frames[j][2]);
+   g.lineWidth=4;g.strokeStyle='#006e69';g.stroke();
+   frames[i][0].forEach(paint)
+  }finally{g=saved}
+  if(i<frames.length-1)requestAnimationFrame(playFrame)
+ }
+ requestAnimationFrame(playFrame)
+}
+$('replay').onclick=$('again').onclick=replay;
+$('exitFilm').onclick=()=>{$('reviewDialog').close()};
+function dailyStart(){
+ const d=new Date(),day=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+ const key='dawn.daily.v1';let best=0;
+ try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&saved.day===day)best=saved.best}catch{}
+ let seed=day;function random(){seed=seed*16807%2147483647;return seed/2147483647}
+ const targets=[410,495,581,475,557].map((x,i)=>{
+  const y=130+(random()>.5?1:-1)*Math.round(random()*[25,68,48,60,40][i]);
+  x+=Math.round(random()*32)-16;
+  const layout=[[x,y,2]];
+  if(i>=3)layout.push([x-140,130+(y-130)*.66+(i===3?22:0),1]);
+  if(i===4)layout.push([x-216, y>130?67:193,1]);
+  return layout
+ });
+ challenge={key,day,best,targets,points:[],fresh:false};
+ dailyNext()
+}
+function dailyScore(b,dead,target){
+ if(dead||target.x<360)return 0;
+ const d=dist(b,target);
+ return d<=34?100:d<=57?75:d<=89?50:d<=121?25:0
+}
+function dailyHeader(){
+ const {points,best}=challenge;
+ $('skills').textContent='Today’s best · '+best+' / 500';
+ $('status').textContent=points.reduce((a,b)=>a+b,0)+' / 500';
+ $('five').replaceChildren();
+ for(let i=0;i<5;i++){
+  const item=document.createElement('span');
+  item.textContent=points[i]??'–';
+  item.className=i===points.length?'active':points[i]===100?'gold':i<points.length?'scored':'';
+  $('five').append(item)
+ }
+}
+function dailyNext(){
+ setup(3);const i=challenge.points.length;
+ balls=challenge.targets[i].map(v=>ball(...v));
+ $('title').textContent='Daily 5 · Roll '+(i+1);
+ $('promptText').textContent=['Start close. Stop beside the white ball.','Adjust your line for an off-center target.','Go deep without hitting the back wall.','Roll around the first blocker.','Find a way past both blockers.'][i];
+ hint(['Watch your pace. The closer you finish to white, the higher your score.','Line up first, then adjust your pull for distance.','Lengthen your swing and keep a steady rhythm.','Look for a gap wide enough for the entire ball.','A bank can open a path when the middle is crowded.'][i]);
+ dailyHeader();set(0,50);options(['Roll',dailyRoll,'go']);
+ msg('One try per target. The rings score 100, 75, 50 or 25 from the inside out. Replay to see a suggested line after your shot.')
+}
+function dailyRoll(){
+ const run=challenge;
+ roll(0,+A.value,+P.value,s=>{
+  const pts=dailyScore(s.b,s.dead,balls[0]);
+  run.points.push(pts);
+  const sum=run.points.reduce((a,b)=>a+b,0),end=run.points.length===5;
+  const direction=s.b.x<balls[0].x?'short':'long';
+  const side=s.b.y<balls[0].y?'left':'right';
+  const how=Math.abs(s.b.y-balls[0].y)>Math.abs(s.b.x-balls[0].x)?'too far '+side:direction;
+  hint(s.dead?'Back wall. Shorten your pull.':balls[0].x<360?'The pallino came back over center. No points.':pts===100?'Center ring! You finished right beside the pallino.':s.hitRed?'Contact changed your path. Watch the replay to compare lines.':'You finished '+how+'. Replay the shot to see the gap.');
+  if(end){
+    run.fresh=sum>run.best;
+    run.best=Math.max(sum,run.best);
+    try{localStorage.setItem(run.key,JSON.stringify({day:run.day,best:run.best}))}catch{}
+  }
+  $('title').textContent=end?(run.fresh?'New daily best!':'Daily 5 complete'):'+'+pts+' points';
+  $('promptText').textContent=end?'You scored '+sum+' out of 500. Try the same five shots again or come back tomorrow.':'Roll '+run.points.length+' of 5 · '+pts+' points';
+  dailyHeader();options([end?'Play again':'Next target →',end?dailyStart:dailyNext,'go']);
+  msg('Daily 5 is an accuracy challenge. Regular matches use bocce scoring.');
+  draw()
+ })
+}
+function targetRings(p){
+ g.save();g.beginPath();g.rect(15,15,690,230);g.clip();
+ for(const [r,color] of [[121,'#fff8dc55'],[89,'#478cbf55'],[57,'#00a18770'],[34,'#ffbf20b0']])circle(p.x,p.y,r,color,'#fffbda',2);
+ g.restore()
+}
+
+const lessons=[
+['Get close','Roll gently and stop within one ball width of the pallino’s edge.',[516,91],[],[-4.5,60],'Use the same smooth swing each time. If you finish short, lengthen the backswing a little.'],
+['Find the gap','Beat coral without touching it. Look for room left of the blocker.',[550,95],[[449,117,1]],[-8,67],'Pick a spot just left of the obstacle. Aim through that spot and let the ball slow down beside the target.'],
+['Bank off the rail','Use the left rail to get past coral and finish closer.',[538,150],[[420,153,1],[421,188,1]],[-23.5,74],'Imagine the target reflected beyond the rail. The rebound loses speed, so give it extra pace.'],
+['Bump the rival','Knock coral away and leave your ball closer. Aim for a square hit.',[554,91],[[535,130,1]],[0,82],'Hit the middle of the coral ball. It takes most of your speed, leaving your ball near the point.']];
+lessons.push(['Place the pallino','Stop the white ball inside the green band without touching either line.',[0,0],[],[0,60],'The whole pallino must clear center and stay short of the far foul line.']);
+lessons.push(
+ ['Short and soft','Stop within one ball width of the white ball without touching it.',[402,139],[],[1.5,42],'A short backswing helps you stop near a short target.'],
+ ['Go the distance','Finish within one ball width of the deep pallino. Leave it in place.',[615,146],[],[1.5,70],'Give a long shot more backswing and keep your normal tempo.'],
+ ['Along the rail','The pallino is near the right rail. Beat Coral without hitting a ball or the rail.',[545,212],[[473,142,1]],[9.5,62],'Aim just inside the rail. Leave room for the full width of your ball.'],
+ ['Past your own ball','Your teal ball is short. Roll past it and beat Coral without hitting any ball.',[551,132],[[347,108,0],[554,202,1]],[4,66],'Look for the wider lane beside your short ball.'],
+ ['Add a second point','Coral is out of balls. Score two for teal without disturbing any ball.',[530,135],[[508,108,0],[615,160,1],[435,69,1],[411,194,1],[646,74,1]],[5,63],'You already hold one. Use the open right side to add another.'],
+ ['Block the lane','Stop in the shaded circle in front of the pallino. Leave the white ball in place.',[542,130],[],[0,56],'A short ball on the center path makes your opponent choose a different route.'],
+ ['Save a point','Last roll. Coral holds two. Get inside its second ball to save a point, or take the lead.',[537,130],[[539,100,1],[454,171,1],[363,210,1],[617,61,1],[387,63,0],[655,168,0],[370,168,0]],[0,57],'You can cut a two-point loss to one even if you can’t get closest.']
+);
+const cues=[
+ ['Start with distance. Change the length of your swing to adjust pace.','Pick a spot just in front of the white ball as your stopping point.'],
+ ['Check the narrowest part of the gap before you roll.','Watch the edge of the blocker. Your ball needs room on both sides of its center.'],
+ ['Pick a spot on the left rail and aim for that spot first.','The rail takes some speed away. Allow for the longer trip home.'],
+ ['Line up the center of your ball with the center of Coral’s.','A glancing blow sends your ball sideways. Watch where both balls finish.'],
+ ['The green area is for the white ball’s opening toss.','If you miss the zone, the other team tries to place the pallino.'],
+ ['Try a smaller swing for a short target.','Let the ball slow to a stop before it touches the pallino.'],
+ ['Look at the space between the pallino and the back wall.','If you are short, keep your line and add just a little more power.'],
+ ['Leave a narrow strip of sand between your ball and the right rail.','You can score from the inside of the white ball. There’s no need to squeeze behind it.'],
+ ['Follow the open lane to the right of your teal ball.','Check that the edge of your rolling ball will clear your first ball.'],
+ ['Find Coral’s closest ball. That distance is the limit for your second point.','Use the open side so a miss leaves your first point safe.'],
+ ['Stop on the line your opponent would use to reach the white ball.','A blocker too far to one side leaves a straight shot open.'],
+ ['Look at Coral’s second ball before trying to knock out its closest one.','If the closest ball is hard to beat, look for an easier way to save a point.']
+];
+const cueTurns=lessons.map(()=>0);
+function nextCue(){
+ const deck=[cues[lesson][0],lessons[lesson][5],cues[lesson][1],...basics];
+ let t=deck[cueTurns[lesson]++%deck.length];
+ if(t===currentTip)t=deck[cueTurns[lesson]++%deck.length];
+ showReview=false;hint(t)
+}
+function goal(s){
+ const b=s.b;
+ if(s.dead)return false;
+ if(placing())return b.x-9>360&&b.x+9<642;
+ if(lesson===11)return lead()!==1||count()<2;
+ if(lead()!==0)return false;
+ switch(lesson){
+ case 0:return best(0)<=57;
+ case 1:return !s.hitRed;
+ case 2:return s.leftRail;
+ case 3:return s.hitRed;
+ case 5:case 6:return !s.hit&&best(0)<=57;
+ case 7:return !s.bank&&!s.hit;
+ case 8:return !s.hit&&dist(b,balls[0])<best(1);
+ case 9:return !s.hit&&count()===2;
+ case 10:return !s.hit&&H(b.x-468,b.y-130)<=27;
+ }
+}
+function feedbackForDrill(s,ok){
+ if(s.dead)return 'The back wall cost you the roll. Try less power.';
+ if(lesson===11)return ok?(lead()===0?'You took the point from Coral!':lead()<0?'You tied for closest and stopped Coral scoring.':'You saved a point. Coral now scores only one.'):'Coral still holds two. Try stopping short of the white ball on the center line.';
+ if(lesson===10)return ok?'You blocked the direct lane.':s.hit?'You moved the target. Ease off the power.':Math.abs(s.b.y-130)>27?'Move your line back toward the center.':s.b.x<468?'Short of the block. Add a little power.':'Past the block. Shorten your pull.';
+ if(ok)return ['Soft touch. The target stayed still.','Good distance control on a long roll.','You kept clear of the rail and took the point.','You cleared your own ball and took the point.','Two for teal! Your first point stayed safe.'][lesson-5];
+ if(s.hit)return s.own?'You clipped your own ball. Leave more room on the right.':s.hitRed?'You clipped Coral. Look for a wider lane.':'You moved the white ball. Aim a little to one side.';
+ if(lesson===7&&s.bank)return 'You touched the rail. Aim slightly farther inside.';
+ const dx=s.b.x-balls[0].x,dy=s.b.y-balls[0].y;
+ return Math.abs(dx)>Math.abs(dy)?dx<0?'Short. Add a little power.':'Long. Try a shorter pull.':dy>0?'Too far right. Aim a little left.':'Too far left. Aim a little right.'
+}
+const placing=()=>mode===0&&lesson===4;
+let stars=[];
+try{stars=JSON.parse(localStorage.getItem('bocceStars')||'[]');if(!Array.isArray(stars))stars=[]}catch{}
+$('rulesBtn').onclick=()=>$('rules').showModal();
+function badges(){
+ const box=$('skills');box.replaceChildren();
+ if(mode===1){chooseLevel();return}if(mode!==0){box.textContent=mode===2?'Count the closest':'Daily 5';return}
+ const select=document.createElement('select');select.setAttribute('aria-label','Choose a drill');
+ lessons.forEach((l,i)=>{const item=document.createElement('option');item.value=i;item.textContent=(stars[i]?'★ ':'')+(i+1)+'. '+l[0];select.append(item)});
+ select.value=lesson;select.onchange=()=>learn(Number(select.value));box.append(select);
+ $('status').textContent='★ '+stars.filter(Boolean).length+' / '+lessons.length;
+}
+function award(){
+ if(!stars[lesson]){stars[lesson]=true;try{localStorage.setItem('bocceStars',JSON.stringify(stars))}catch{}}
+ badges();
+}
+function ball(x,y,t){return {x,y,t,r:t===2?9:16,u:0,v:0,spin:0}}
+const dist=(a,b)=>H(a.x-b.x,a.y-b.y),group=t=>balls.filter(b=>b.t===t),best=t=>Math.min(...group(t).map(b=>dist(b,balls[0])));
+function lead(){let d=best(0)-best(1);return Number.isNaN(d)||Math.abs(d)<.01?-1:d<0?0:1}
+function count(){let t=lead();return t<0?0:group(t).filter(b=>dist(b,balls[0])<best(1-t)-.01).length}
+const basics=[
+'Pick a small spot on your line a few feet ahead. Roll over it.',
+'Keep your grip relaxed and let your arm swing like a pendulum.',
+'Release close to the ground so the ball rolls smoothly from the start.',
+'Keep your wrist quiet and finish with your hand pointing down your line.',
+'Watch both teams’ rolls. If they drift left, start a little farther right.',
+'On a fast court, shorten your backswing and keep your rhythm.',
+'Before you roll, count how many balls each team has left.',
+'Watch the last few feet of a slow roll. That’s where a slope often shows.',
+'If your line was good but you fell short, change only the length of your swing.'
+];
+let tipIndex=0;
+let lastReview='',currentTip='',showReview=false;
+function renderCoach(){
+ $('last').textContent=mode===0&&lastReview?'Last roll · '+lastReview:'';
+ const review=mode!==0&&showReview&&lastReview;
+ $('coachLabel').textContent=review?'LAST ROLL':'TIP';
+ $('hint').textContent=review||currentTip;
+ $('another').textContent=mode!==0&&lastReview?(review?'Tip':'Review'):'↻';
+ $('another').title=$('another').ariaLabel=mode!==0&&lastReview?(review?'Show strategy tip':'Show last roll'):'Another playing tip';
+}
+function clearReview(){$('coach').className='';lastReview='';showReview=false;renderCoach()}
+function hint(t){currentTip=t;renderCoach()}
+$('another').onclick=()=>{if(mode===0)return nextCue();if(lastReview){showReview=!showReview;renderCoach()}else hint(basics[tipIndex++%basics.length])};
+function critique(s,passed){
+ const b=s.b,target=balls[0],dx=b.x-target.x,dy=b.y-target.y;
+ const w=lead(),points=w<0?0:count()*(w===0?1:-1),before=s.before;
+ const gap=Math.max(0,dist(b,target)-25)/32;
+ const where=gap<.15?'Right beside the pallino':'Under a ball width away';
+ const side=dy>0?'right':'left',depth=dx<0?'short':'long';
+ const bank=s.bank?'Bank shot. ':'';
+ let outcome=points>0?(before.points<0?'You took the point from Coral.':before.points>points?'You lost a scoring ball.':before.points>0&&points>before.points?'You added a point.':before.points===points?'You kept the point.':'You took the point.'):points===0?'Tied for closest.':before.points>0?'Coral took the point.':points>before.points?'You cut Coral’s count.':points<before.points?'Coral gained ground.':'Coral stayed closer.';
+ let action='',fact='';
+ if(s.dead){fact='Too much power. The back wall took your ball out of play.';action='Shorten the pull so it stops before the wall.'}
+ else if(mode===0&&!passed&&lesson===1&&s.hitRed){fact='You clipped Coral in the gap.';action='Aim left of the blocker and leave room for your ball.'}
+ else if(mode===0&&!passed&&lesson===2&&!s.leftRail){fact=s.bank?'You used the opposite rail.':'You missed the bank.';action='Pull down and right to send the ball off the left rail.'}
+ else if(mode===0&&!passed&&lesson===3&&!s.hitRed){fact='You missed the coral ball.';action='Line the dots up with its center for a square hit.'}
+ else if(dist(before.pallino,target)>5){fact=s.own?'You hit teal and moved the pallino.':s.hitRed?'You hit Coral and moved the pallino.':'You moved the pallino.';action=s.own?'Try a wider lane to avoid your own ball.':w===0?'Keep that line for a push. Use less power to stop beside it.':'Use a softer roll beside it to keep it in place.'}
+ else if(s.own){fact='You hit your own ball.';action=points>before.points?'The nudge helped. Remember that line.':'Leave more room beside your teal ball.'}
+ else if(s.hitRed){fact=bank+'You hit Coral.';action=points>before.points?'That contact worked in your favor.':w===0?'The point stayed yours.':'Try a more direct hit or roll around it.'}
+ else if(gap<1&&w===0){fact=bank+where+'.';action='Excellent pace. Repeat that smooth release.'}
+ else if(Math.abs(dx)>=Math.abs(dy)){fact=bank+'You finished '+depth+'.';action=dx<0?'Pull back farther.':'Shorten the pull for less power.'}
+ else {fact=bank+'You finished '+side+'.';action=s.bank?'Adjust the bank until the dots end closer to the white ball.':'Pull slightly more to the '+side+' to aim '+(dy>0?'left.':'right.')}
+ if(mode===0&&!passed&&!s.dead){
+ const [a,p]=lessons[lesson][4];
+ action='Try '+(a===0?'straight ahead':Math.abs(a)+'° '+(a<0?'left':'right'))+' at '+p+'% power.';
+ }
+ if(mode===0&&passed&&!s.hitRed&&gap>=1)action='Repeat that pace to build consistency.';
+ if(mode===1&&!s.dead&&before.points>0&&points>=before.points&&gap>=1&&!s.hit)action='The open lane kept your scoring ball safe.';
+ if(!s.dead&&gap>=1.05&&!s.hit)fact+=' Gap of '+(Math.round(gap*10)/10)+' ball widths.';
+ lastReview=(s.dead?'':mode===0?(passed?'Goal met. ':''):outcome+' ')+fact+' '+action;
+ showReview=true;renderCoach();
+}
+function strategy(){
+ let p=balls[0],w=lead(),n=count(),dy=p.y-130,dx=p.x-48;
+ let block=balls.slice(1).filter(q=>q.x>48&&q.x<p.x&&Math.abs((q.y-130)*dx-(q.x-48)*dy)<32*H(dx,dy)).sort((a,b)=>a.x-b.x)[0];
+ if(done)return hint('Before anyone picks up a ball, agree on the score. Measure close calls from the nearest edges.');
+ if(turn)return hint(used[1]===0?'Watch how quickly coral slows down. On a real court, use that to judge your own pace.':'Watch the white ball after contact. If it moves, check which team is closest again.');
+ if(w===0)return hint(scores[0]+n>=7?'You have enough to win. Keep your remaining rolls well away from the scoring balls.':'You hold the point. Use an open lane so you don’t bump your best ball away.');
+ if(w===1&&n>=2&&used[0]===3)return hint('Last ball. Getting inside coral’s second ball can save a point even if you don’t win the frame.');
+ if(block)return hint(block.t===0?'Your own ball blocks the line. Try a side bank to leave it in place.':dist(block,p)<60?'Coral is close. A square hit can move it away and slow your ball down.':'Coral blocks the middle. Look for space on the '+(block.y<130+dy*(block.x-48)/dx?'right':'left')+' side.');
+ if(w===1)return hint(best(1)>80?'There’s room to take the point. Roll softly into the gap and leave the pallino alone.':'The line is open. A gentle roll beside the pallino gives you a chance to stay close.');
+ hint(['Try to finish just short of the pallino. Your ball can block the next roll.','A longer shot calls for a longer swing. Keep the same smooth tempo.','Pick your line first, then decide how much pace you need.'][(frame-1)%3])
+}
+function msg(s){$('note').textContent=s}
+function options(...list){$('buttons').replaceChildren();for(let [s,f,k] of list){let b=document.createElement('button');b.textContent=s;b.className=k||'';b.onclick=()=>{if(!busy&&!drag)f()};$('buttons').append(b)}}
+function setup(m){lastShot=null;$('five').hidden=m!==3;suggestion=null;clearReview();drag=null;snap=0;document.body.className=m===2?"quiz":"";token++;mode=m;badges();busy=false;result=false;trail=[];nav.forEach((n,i)=>{n.className=i===m?'on':'';n.setAttribute('aria-pressed',i===m)});$('controls').hidden=m===2;aiming=m!==2;A.disabled=P.disabled=false}
+nav.forEach((n,i)=>n.onclick=()=>{if(mode===i)return;if(i===0)learn(0);if(i===1)match();if(i===2){right=0;question(0)}if(i===3)dailyStart()})
+function set(a,p){A.value=a;P.value=p;adjust()}
+function adjust(){if(mode===0&&trail.length&&!busy){trail=[];let l=lessons[lesson];balls=placing()?[]:[ball(...l[2],2),...l[3].map(v=>ball(...v))]}$('angle').textContent=(A.value<0?'← ':A.value>0?'→ ':'')+Math.abs(A.value)+'°';$('strength').textContent=P.value+'%';draw()}
+A.oninput=P.oninput=adjust;
+
+let drag=null,snap=0;
+function pull(e){
+ if(!drag||e.pointerId!==drag.id)return;
+ const dx=(drag.x-e.clientX)*drag.scale,dy=(e.clientY-drag.y)*drag.scale;
+ drag.moved ||= H(dx,dy)>9;
+ drag.ready=dy>14&&H(dx,dy)>=21;
+ if(drag.ready)set(Math.max(-48,Math.min(48,Math.round(2*Math.atan2(dx,dy)/D)/2)),Math.min(100,Math.round(H(dx,dy)/1.96)));
+ else draw()
+}
+c.onpointerdown=e=>{
+ if(!aiming||busy||drag||e.button!==0||!e.isPrimary)return;
+ let r=c.getBoundingClientRect();
+ drag={x:e.clientX,y:e.clientY,scale:920/r.height,id:e.pointerId,a:A.value,p:P.value};
+ c.setPointerCapture(e.pointerId);draw()
+};
+c.onpointermove=pull;
+function cancelPull(e){if(!drag||(e&&e.pointerId!==drag.id))return;let d=drag;drag=null;set(d.a,d.p)}
+c.onlostpointercapture=c.onpointercancel=cancelPull;
+window.addEventListener('blur',()=>cancelPull());
+window.addEventListener('resize',()=>{if(drag)cancelPull()});
+window.addEventListener('keydown',e=>{if(e.key==='Escape')cancelPull()});
+c.onpointerup=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ pull(e);let d=drag;drag=null;
+ if(!aiming||busy)return;
+ if(d.ready){
+  let id=token,start=performance.now();busy=true;snap=1;A.disabled=P.disabled=true;
+  function spring(now){if(id!==token)return;snap=Math.max(0,1-(now-start)/95);draw();
+   if(snap)requestAnimationFrame(spring);else{busy=false;if(mode===0)practice(false);else if(mode===3)dailyRoll();else throwMatch(+A.value,+P.value)}}
+  requestAnimationFrame(spring);return
+ }
+ let r=c.getBoundingClientRect(),x=682-(e.clientY-r.top)*d.scale,y=(e.clientX-r.left)*d.scale-170;
+ if(!d.moved&&x>20&&Math.abs(y)<115)set(Math.atan2(y,x)/D,Math.round(H(x,y)/7.5));else set(d.a,d.p)
+};
+function learn(i){setup(0);lesson=i;badges();tries=0;nextCue();let l=lessons[i];$('title').textContent=l[0];$('promptText').textContent=l[1];resetLesson();msg('Earn a star for each drill. Pull down for power, pull right to aim left. Return to the start to cancel.')}
+function resetLesson(){lastShot=null;suggestion=null;clearReview();drag=null;let l=lessons[lesson];balls=placing()?[]:[ball(...l[2],2),...l[3].map(v=>ball(...v))];trail=[];result=false;aiming=true;set(0,51);lessonButtons()}
+function lessonButtons(){options(['Roll',()=>practice(false),'go'],['▶ Demo',()=>practice(true),'demo'],['Reset',()=>{resetLesson();msg(lessons[lesson][5])}],[lesson===lessons.length-1?'Match →':'Next →',()=>lesson===lessons.length-1?match():learn(lesson+1)]);if(lesson)optionsBack()}
+function optionsBack(){let b=document.createElement('button');b.textContent='←';b.title='Previous shot';b.onclick=()=>learn(lesson-1);$('buttons').prepend(b)}
+function practice(demo){if(demo)lastShot=null;let l=lessons[lesson];if(demo){clearReview();set(...l[4])}else tries++;balls=placing()?[]:[ball(...l[2],2),...l[3].map(v=>ball(...v))];roll(0,+A.value,+P.value,s=>{
+let ok=goal(s);
+if(!demo){
+ if(ok)award();
+ if(placing()){
+ lastReview=ok?'Valid toss! You cleared center and stayed short of the far foul line.':s.dead||b.x+9>=642?'Too far. Shorten your pull so the white ball stops before the far foul line.':'Too short. Pull farther so the whole white ball passes center.';
+ showReview=true;
+ }else if(lesson>=5)lastReview=feedbackForDrill(s,ok);else critique(s,ok);
+ if(ok)lastReview='★ '+stars.filter(Boolean).length+'/'+lessons.length+' '+(stars.filter(Boolean).length===lessons.length?'All skills earned! ':'')+lastReview;
+ $('coach').className=ok?'win':'';
+ renderCoach()
+}
+nextCue();
+msg(demo?'Demo • '+l[4][0]+'° at '+l[4][1]+'%. '+l[5]:(ok?'Nice roll, Dawn! ':'Try again. ')+'Your roll was '+Math.abs(+A.value)+'° '+(+A.value<0?'left':+A.value>0?'right':'straight')+' at '+P.value+'% power.');aiming=true;lessonButtons();draw()},demo)}
+function simulate(t,a,p){let b=ball(48,130,placing()?2:t),speed=Math.sqrt(2*.025*p*7.5);b.u=speed*Math.cos(a*D);b.v=speed*Math.sin(a*D);balls.push(b);let s={b,dead:false,bank:false,hit:false,hitRed:false};
+s.step=()=>{for(let q of balls){let h=H(q.u,q.v);if(!h)continue;let f=Math.max(0,1-.025/h);q.x+=q.u*(1+f)/2;q.y+=q.v*(1+f)/2;q.spin+=h/15;q.u*=f;q.v*=f;
+if(q.y<15+q.r||q.y>245-q.r){q.y=Math.max(15+q.r,Math.min(245-q.r,q.y));q.v*=-.84;q.u*=.96;if(q===b){s.bank=true;if(q.y<130)s.leftRail=true}}
+if(q.x>705-q.r||q.x<15+q.r){if(q===b&&!s.hit&&q.x>650){s.dead=true;balls.pop();return false}q.x=Math.max(15+q.r,Math.min(705-q.r,q.x));q.u*=-.7}}
+for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){let x=balls[i],y=balls[j],d=dist(x,y)||.001,k=x.r+y.r-d;if(k<=0)continue;let u=(y.x-x.x)/d,v=(y.y-x.y)/d,w=(x.u-y.u)*u+(x.v-y.v)*v;
+x.x-=u*k/2;x.y-=v*k/2;y.x+=u*k/2;y.y+=v*k/2;if(w<=0)continue;if(y===b){s.hit=true;if(x.t===1)s.hitRed=true;if(x.t===0)s.own=true}
+let m=x.t===2?.38:1,z=1.82*w/(1+m);x.u-=z*u;x.v-=z*v;y.u+=z*m*u;y.v+=z*m*v}
+return balls.some(q=>H(q.u,q.v)>.001)};return s}
+function roll(t,a,p,cb,demo=false){if(busy)return;if(!t&&!demo)remember(a,p);suggestion=null;drag=null;busy=true;aiming=false;trail=[];A.disabled=P.disabled=true;options(['Rolling…',()=>{}]);msg(t?'Coral is rolling…':'Watch where the ball slows down.');let before={points:lead()<0?0:count()*(lead()===0?1:-1),pallino:{...balls[0]}};let s=simulate(t,a,p),id=token,start=performance.now(),n=0;
+function tick(now){if(id!==token)return;while(n<(now-start)*($('fast').checked?.45:.125)){n++;if(n%3===0)trail.push([s.b.x,s.b.y]);let moving=s.step();if(!moving||n>650||(mode===1&&balls[0].x<360)){busy=false;A.disabled=P.disabled=false;s.before=before;cb(s);return}}draw();requestAnimationFrame(tick)}requestAnimationFrame(tick)}
+function match(){scores=[0,0];frame=1;opening=0;newFrame()}
+function newFrame(){setup(1);balls=[ball(490+Math.random()*115,70+Math.random()*120,2)];used=[0,0];turn=opening;done=false;feedback='';set(0,55);play()}
+function play(){let who=lead(),n=count(),p=balls[0];$('title').textContent='Dawn '+scores[0]+' – '+scores[1]+' Coral';$('status').textContent='Frame '+frame+' · First to 7';
+$('promptText').textContent='Balls left • You '+(4-used[0])+'   /   Coral '+(4-used[1])+'   ·   '+(who<0?'No leader':(who?'Coral holds ':'You hold ')+n);
+strategy();aiming=!turn&&!done;$('controls').hidden=!aiming;draw();
+if(done){let end=Math.max(...scores)>=7;msg((who<0?'Tie. No points.':(who?'Coral scores ':'You score ')+n+(n===1?' point.':' points.'))+' The gold rings mark scoring balls.');if(end)$('promptText').textContent=who?'Coral wins this match. Ready for another?':'You win, Dawn!';options([end?'Play again':'Next frame →',()=>{if(end)match();else{frame++;newFrame()}},'go']);return}
+if(turn){msg('Coral is choosing a shot…');options(['Coral’s turn',()=>{}]);let id=token;setTimeout(()=>{if(id!==token)return;rival()},550)}
+else{msg(feedback+(who===0?'You hold the point. Aim for open space beside the pallino.':who===1?'You’re out. Roll closer than coral to make them play.':'Leave your ball just in front of the pallino.'));options(['Roll',()=>throwMatch(+A.value,+P.value),'go'],['Strategy tip',()=>{let block=balls.slice(1).find(q=>q.x<p.x&&Math.abs(q.y-130-(p.y-130)*(q.x-48)/(p.x-48))<32);msg(block?(block.t?'Coral blocks the direct path. Try a firm bump or bank off a side rail.':'Your own ball is in the lane. Aim to one side so you don’t knock it away.'):'Clear lane. Tap just short of the white ball. Use a gentle roll to keep the target in place.')}])}}
+function throwMatch(a,p){let t=turn;used[t]++;roll(t,a,p,s=>{if(balls[0].x<360){
+ if(!t){lastReview="You knocked the pallino back across center. Try less power or leave room beside it.";showReview=true;renderCoach()}
+ done=true;aiming=false;draw();$('controls').hidden=true;
+ $('promptText').textContent='Frame void · No score change';
+ msg('The pallino came back across center. Replay with the same opener.');
+ options(['Replay frame',newFrame,'go']);return
+}if(!t)critique(s);let w=lead();feedback=s.dead?(t?'Coral hit the end wall. ':'Your roll hit the end wall. '):'';if(used[0]+used[1]===8){done=result=true;if(w>=0){scores[w]+=count();opening=w}}else turn=used[0]===4?1:used[1]===4?0:w<0?t:1-w;play()})}
+const rounds=[[0,0,1,0,1,1,0,1],[1,0,1,1,0,0,1,0],[0,0,0,1,1,0,1,1],[1,1,0,0,1,0,1,0],[0,1,1,0,1,0,0,1]];
+function question(i){setup(2);quiz=i;hint(['Find the closest ball first. Only that team can score.','Ignore how many balls surround the target. Distance decides.','Count from the center outward and stop at the first rival ball.','A ball behind the pallino counts just as much as one in front.','If two balls look equally close, measure before moving either one.'][i]);$('title').textContent='Who scores?';$('status').textContent='Question '+(i+1)+' of 5';$('promptText').textContent='All eight balls are in. Count outward from the white ball.';balls=[ball(360,130,2)];rounds[i].forEach((t,j)=>{let a=[-.8,2.3,.6,3.7,-.22,2.9,.28,3.28][j],r=[37,56,77,99,126,156,192,237][j];balls.push(ball(360+Math.cos(a)*r,130+Math.sin(a)*r,t))});draw();msg('Stop counting when you reach the other team’s closest ball.');options(...[0,1].flatMap(t=>[1,2,3,4].map(n=>[(t?'Coral ':'Teal ')+n,()=>answer(t,n),t?'demo':'go'])))}
+function answer(t,n){result=true;let w=lead(),k=count(),ok=t===w&&n===k;if(ok)right++;draw();msg((ok?'Exactly! ':'Take another look. ')+(w?'Coral':'Teal')+' scores '+k+'. Only the gold-ringed balls are inside the dashed circle.');$('status').textContent=right+' correct out of '+(quiz+1);options([quiz===4?'Try again':'Next question →',()=>{if(quiz===4){right=0;question(0)}else question(quiz+1)},'go'],['Play a match',match])}
+let bg=document.createElement('canvas');bg.width=1440;bg.height=520;
+function court(){let a=bg.getContext('2d');a.scale(2,2);a.fillStyle='#79432d';a.fillRect(0,0,720,260);a.fillStyle='#bd7346';a.fillRect(3,3,714,254);a.fillStyle='#673d2a';a.fillRect(10,10,700,240);let grad=a.createLinearGradient(0,15,0,245);grad.addColorStop(0,'#bc905f');grad.addColorStop(.06,'#ebcb92');grad.addColorStop(.8,'#f2d7a8');grad.addColorStop(1,'#e7c48d');a.fillStyle=grad;a.fillRect(15,15,690,230);for(let i=0;i<15000;i++){a.fillStyle=i%2?'#fff5dc66':'#633f221f';a.fillRect(15+689*Math.random(),15+229*Math.random(),Math.random()*2,.9)}
+for(let i=30;i<710;i+=95)for(let y of [7,253]){a.fillStyle='#69412b';a.beginPath();a.arc(i,y,2,0,7);a.fill()}
+a.fillStyle='#fff8e8a0';a.fillRect(78,15,3,230);a.fillRect(359,15,2,230)}
+function circle(x,y,r,fill,line,w=2){g.beginPath();g.arc(x,y,r,0,7);if(fill){g.fillStyle=fill;g.fill()}if(line){g.strokeStyle=line;g.lineWidth=w;g.stroke()}}
+function paint(b){let {x,y,r,t}=b;circle(x+3,y+5,r,'#633b244f');let f=g.createRadialGradient(x-r*.4,y-r*.5,1,x,y,r);f.addColorStop(0,['#7bded0','#ffab77','#fff'][t]);f.addColorStop(.5,['#07867f','#ed562f','#fff'][t]);f.addColorStop(1,['#004648','#9e2b18','#dbd7c9'][t]);circle(x,y,r,f,['#003e40','#762918','#66563c'][t]);if(t<2){g.save();g.translate(x,y);g.rotate(b.spin+.5);g.strokeStyle='#fffbd8bb';g.lineWidth=1.7;for(let i of (t?[0]:[-4,4])){g.beginPath();g.ellipse(i,0,5,14,0,0,7);g.stroke()}g.restore()}}
+let suggestion=null;
+function recommend(){
+ const original=balls;
+ let choice=null;
+ function trial(a,p,trace=false){
+  balls=original.map(q=>({...q}));
+  const shot=simulate(0,a,p),path=[[48,130]];
+  for(let k=0;k<650;k++){
+   const moving=shot.step();
+   if(trace)path.push([shot.b.x,shot.b.y]);
+   if(shot.dead||(!placing()&&balls[0].x<360))return;
+   if(!moving)break;
+  }
+  if(trace)return {a,p,path,bank:shot.bank};
+  const w=lead(),points=w<0?0:w===0?count():-count();
+  const score=(mode===3?dailyScore(shot.b,false,balls[0])*100:points*1000)-Math.min(200,dist(shot.b,balls[0]))-Math.min(200,best(0))
+    -(shot.bank?12:0)-(shot.hit?16:0)-(shot.own?20:0)-dist(balls[0],original[0])*.3;
+  if(!choice||score>choice.score)choice={a,p,score};
+ }
+ try{
+  if(mode===0)return trial(...lessons[lesson][4],true);
+  const target=original[0],dx=target.x-48,dy=target.y-130;
+  for(const offset of [dy,-198-dy,198-dy]){
+   const bank=offset!==dy;
+   const angle=Math.atan2(offset*(bank?1.09:1),dx)/D;
+   const power=H(dx,offset)/7.5*(bank?1.09:1);
+   for(const da of [0,-2,2,-4,4,-7,7,-10,10]){
+    const a=Math.max(-48,Math.min(48,Math.round((angle+da)*2)/2));
+    for(const dp of [-5,-2,0,4,13])trial(a,Math.max(10,Math.min(100,Math.round(power+dp))));
+   }
+  }
+  if(!choice)trial(0,12);
+  return choice?trial(choice.a,choice.p,true):null;
+ }finally{balls=original}
+}
+$('showShot').onclick=()=>{
+ if(!aiming||busy||drag||mode===2)return;
+ if(suggestion)suggestion=null;
+ else{
+  if(mode===0&&trail.length)adjust();
+  suggestion=recommend();
+  if(!suggestion)msg('No clear route found. Try a gentle roll into open space.');
+ }
+ draw()
+};
+function showPath(route=suggestion){
+ const path=route.path;
+ g.save();g.beginPath();g.moveTo(...path[0]);
+ for(let i=1;i<path.length;i++)g.lineTo(...path[i]);
+ g.lineCap='round';g.lineJoin='round';g.setLineDash([14,13]);
+ g.lineWidth=10;g.strokeStyle='#fff8df';g.stroke();
+ g.lineWidth=6;g.strokeStyle='#6435ac';g.stroke();g.setLineDash([]);
+ const [x,y]=path[path.length-1];
+ circle(x,y,10,'#fff8df','#6435ac',4);circle(x,y,4,'#6435ac');
+ g.restore()
+}
+function draw(){
+ const button=$('showShot');
+ button.hidden=mode===2||mode===3;
+ $('replay').hidden=!lastShot||busy||(mode===1&&turn&&!done);
+ $('replay').disabled=!!drag;
+ button.disabled=!aiming||busy||!!drag;
+ button.textContent=suggestion?'Hide line':'Show me';
+ button.setAttribute('aria-pressed',String(!!suggestion));
+ $('route').hidden=!suggestion;
+ if(suggestion){
+  const {a,p,bank}=suggestion;
+  $('route').textContent=(bank?'Bank':'Try')+' · '+(a===0?'straight':Math.abs(a)+'° '+(a<0?'left':'right'))+' · '+p+'% power';
+ }
+
+g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,340,920);
+let ready=drag?.ready,live=ready||snap;
+$('fine').hidden=mode===2||!aiming;
+$('guide').textContent=mode===2?'Count from the white ball outward':mode===3&&!busy&&!aiming?'Review your roll or continue':live?'Release to roll  ·  '+$('angle').textContent+'  ·  '+P.value+'%':drag?'Pull down to add power':aiming?'Pull down · Aim sideways · Lift to roll':busy?'Rolling…':done?'Frame complete':'Coral’s turn';
+g.setTransform(0,-2,2,0,80,1460);g.drawImage(bg,0,0,720,260);let p=balls[0];if(!p&&!placing())return;
+g.save();
+if(mode===3)targetRings(p);
+if(placing()){g.fillStyle='#198b6750';g.fillRect(360,15,282,230)}
+g.fillStyle='#fff6e3';g.fillRect(640,15,4,230);g.fillRect(358,15,4,230);
+g.setTransform(2,0,0,2,0,0);
+g.font='bold 19px system-ui';g.textAlign='center';
+for(let [y,label] of [[88,'FAR FOUL'],[370,'CENTER'],[651,'RELEASE']]){
+ let w=label.length*12+14;
+ g.fillStyle='#103d3cdb';g.fillRect(55,y-13,w,26);g.fillStyle='#fffada';g.fillText(label,55+w/2,y+7)
+}
+g.restore();
+if(result&&lead()>=0){let limit=best(1-lead());if(isFinite(limit)){g.setLineDash([6,5]);circle(p.x,p.y,limit,'#fff6ba55','#614832');g.setLineDash([])}for(let b of group(lead()))if(dist(p,b)<limit-.01)circle(b.x,b.y,21,null,'#704919',6),circle(b.x,b.y,21,null,'#ffcf36',4)}
+if(mode===0&&lesson===10)circle(468,130,27,'#007e7550','#086557',3);
+if(mode===0&&!busy&&[0,5,6].includes(lesson))circle(p.x,p.y,57,'#fffce72b','#fffbe2',3);
+for(let [x,y] of trail)circle(x,y,2,'#66441b66');
+
+if(suggestion&&aiming)showPath();
+balls.forEach(paint);
+if(mode===2)return;
+if(aiming&&!(mode===0&&trail.length)){
+ const original=balls;balls=original.map(b=>({...b}));
+ const sim=simulate(0,+A.value,+P.value),b=sim.b;let prev={x:48,y:130};
+ for(let i=0;i<400;i++){let moving=sim.step();if(sim.hit||sim.dead||!moving||mode===3&&i>=17)break;
+ if(dist(prev,b)>17){circle(b.x,b.y,4,'#075454','#fff6db',1.4);prev={x:b.x,y:b.y}}}
+ balls=original;
+ if(!sim.dead&&mode!==3)circle(b.x,b.y,b.r,'#0070641c','#075453',2);
+}
+g.setTransform(2,0,0,2,0,0);
+let a=A.value*D,len=live?(snap||1)*1.96*P.value:0,x=170-len*Math.sin(a),y=682+len*Math.cos(a);
+function line(x1,y1,x2,y2,w,color){g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.lineWidth=w;g.strokeStyle=color;g.lineCap='round';g.stroke()}
+g.textAlign='center';g.font='bold 20px system-ui';g.fillStyle='#ffdf9e';
+if(aiming){
+ for(let side of [-1,1]){
+ let u=170+side*147;
+ line(u,668,u,72,10,'#ffffff26');line(u,668,u,668-5.96*(ready||!drag?P.value:0),7,'#ffbf6d');
+ let k=170+side*49;
+ line(k,682,x,y,10,'#623e22');line(k,682,x,y,5,'#ffbc63');circle(k,682,10,'#ad572f','#ffe2a6',3)
+ }
+ if(!live){
+  g.fillText(drag?'Pull down':'Pull back',170,783);
+  line(170,804,170,859,5,'#ffd999');line(154,843,170,859,5,'#ffd999');line(186,843,170,859,5,'#ffd999')
+ }
+ circle(x,y,27,'#fff5d533','#fff8dc',3);paint(ball(x,y,placing()?2:0))
+}else{g.fillText(busy?'Rolling…':mode===3?'Roll complete':done?'Frame complete':'Coral’s turn',170,819)}
+}
+court();learn(0);
+</script></html>
+

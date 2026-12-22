@@ -1,0 +1,4 @@
+.claude/
+.vercel/
+src/_check.js
+__pycache__/
